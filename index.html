@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en-CA" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Get Started with Agents – Follow-Along</title>
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#1b2430;--muted:#4a5565;--line:#d9e0ea;--brand:#0f5c8c;--brand2:#0b4a72;--soft:#e8f2fa;--ok:#e9f6ee;--okb:#2f7d4f;--warn:#fff6e0;--warnb:#9a6a00;--code:#0f1720;--codeink:#e6edf3;--pill:#eef1f5;--onbrand:#fff}
+@media (prefers-color-scheme: dark){:root{--bg:#0f141a;--card:#161d25;--ink:#e6edf3;--muted:#a9b4c2;--line:#2a3542;--brand:#5fb3e8;--brand2:#8fcaf0;--soft:#14283a;--ok:#13291d;--okb:#7fd3a0;--warn:#2b2410;--warnb:#f2c766;--code:#0a0e13;--codeink:#e6edf3;--pill:#202a35;--onbrand:#0b1520}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+header.top{position:sticky;inset-block-start:0;z-index:5;background:var(--card);border-block-end:1px solid var(--line)}
+.bar{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.bar b{color:var(--brand)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{text-decoration:none;color:var(--ink);background:var(--pill);padding:5px 11px;border-radius:999px;font-size:14px}
+.bar nav a:hover{background:var(--soft);color:var(--brand)}
+.hero{background:linear-gradient(135deg,#0b4a72,#0f5c8c 55%,#1c7fb8);color:#fff}
+.hero .in{max-width:1100px;margin:0 auto;padding:40px 20px 34px}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,4vw,38px);line-height:1.2}
+.hero p{margin:0;max-width:760px;color:#e4f1fb;font-size:17px}
+main{max-width:1100px;margin:0 auto;padding:10px 20px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin-block:22px;scroll-margin-block-start:70px}
+h2{margin:0 0 6px;font-size:26px;color:var(--brand2)}
+h3{margin:24px 0 8px;font-size:19px}
+h3.fg{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-block:18px 8px}
+h4{margin:18px 0 6px;font-size:16px}
+.sub{color:var(--muted);margin:0 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-block:14px}
+.card{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--soft)}
+.card:hover{border-color:var(--brand)}
+.card .n{display:inline-block;background:var(--brand);color:var(--onbrand);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600}
+.card h3{margin:10px 0 4px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+a.file{display:flex;gap:10px;align-items:flex-start;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
+a.file:hover{border-color:var(--brand);background:var(--soft)}
+a.file .fi{font-size:22px;line-height:1}
+a.file b{display:block;font-size:14px;word-break:break-word;color:var(--brand2)}
+a.file small{color:var(--muted);font-size:13px}
+.copy{border:1px solid var(--line);border-radius:10px;margin-block:10px;overflow:hidden}
+.copy-h{display:flex;align-items:center;gap:8px;background:var(--pill);padding:6px 10px;border-block-end:1px solid var(--line)}
+.copy-h .lbl{font-weight:600;font-size:14px}
+.tag{font-size:12px;background:var(--soft);color:var(--brand2);border-radius:999px;padding:1px 8px}
+.cb{margin-inline-start:auto;border:1px solid var(--brand);background:var(--brand);color:var(--onbrand);border-radius:7px;padding:4px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+.cb.done{background:var(--okb);border-color:var(--okb);color:var(--onbrand)}
+pre{margin:0;padding:12px 14px;background:var(--code);color:var(--codeink);white-space:pre-wrap;word-wrap:break-word;font-family:Consolas,"Cascadia Mono",Menlo,monospace;font-size:13.5px;line-height:1.5}
+.steps{padding-inline-start:22px}
+.steps li{margin-block:6px}
+.note{border-radius:10px;padding:12px 14px;margin-block:12px;background:var(--soft);border-inline-start:4px solid var(--brand)}
+.note.ok{background:var(--ok);border-color:var(--okb)}
+.note.warn{background:var(--warn);border-color:var(--warnb)}
+.tw{overflow-x:auto;margin-block:10px}
+table{border-collapse:collapse;inline-size:100%;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:var(--pill)}
+.run{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-block:12px}
+.run .lob{display:inline-block;background:var(--brand);color:var(--onbrand);border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:600}
+.run .exp{color:var(--muted);font-size:14px;margin:6px 0 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-block:10px}
+summary{cursor:pointer;font-weight:600}
+kbd{background:var(--pill);border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
+footer{max-width:1100px;margin:0 auto;padding:10px 20px 40px;color:var(--muted);font-size:13.5px}
+a{color:var(--brand)}
+
+.upd{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600;margin-block-end:12px}
+.demo-meta{display:flex;flex-wrap:wrap;gap:8px;margin-block:4px 12px}
+.demo-meta span{background:var(--pill);border-radius:999px;padding:2px 10px;font-size:13px}
+.demo-meta span.feat{background:var(--brand);color:var(--onbrand);font-weight:600}
+.scen{background:var(--soft);border-radius:10px;padding:12px 14px;margin-block:10px}
+
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-block:12px}
+.role{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card,transparent)}
+.role h3{margin:4px 0 6px;font-size:16px}
+.role p{margin:4px 0;font-size:14px}
+.role .ic{font-size:22px}
+details summary{cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar"><b>Get Started with Agents · Follow-along</b>
+<nav><a href="#start">Start here</a><a href="#files">Demo files</a><a href="#e1">Exercise 1</a><a href="#e2">Exercise 2</a><a href="#e3">Exercise 3</a><a href="#e4">Exercise 4</a><a href="#e5">Exercise 5</a><a href="#check">Self-check</a></nav></div></header>
+<div class="hero"><div class="in"><span class="upd">Last updated: December 7, 2026</span>
+<h1>Get started with agents in Copilot</h1>
+<p>Five short exercises, about 20 minutes in total. Find the agents you already have, create a simple agent from two Word files, compare it with a regular prompt and find an agent idea for your own work.</p></div></div>
+<main>
+
+<section id="start"><h2>Start here</h2>
+<p>These exercises use a fictional company, <b>Woodgrove Bank</b>, and fictional products, fees and rates. Any resemblance to real organizations, people or data is coincidental.</p>
+<div class="note warn"><b>Use only the demo prompts and files on this page.</b> Don't add client, employee or other confidential information to these exercises.</div>
+<h3>What is an agent?</h3>
+<p>An agent is a version of Copilot set up for a specific task. It combines <b>instructions</b> (how to answer), <b>knowledge</b> (what to answer from) and sometimes <b>actions</b>. You set it up once, and anyone you share it with gets the same helper.</p>
+<div class="tw"><table><thead><tr><th></th><th>Copilot Chat</th><th>An agent</th></tr></thead><tbody><tr><td>What it is</td><td>A general assistant for almost any question</td><td>Copilot set up for one task or team</td></tr><tr><td>Context</td><td>You give it every time</td><td>Saved in its instructions and knowledge</td></tr><tr><td>Example</td><td>"Summarize this document"</td><td>A helper that answers your team's policy questions</td></tr></tbody></table></div>
+<h3>Before you start</h3>
+<ol class="steps"><li>Open Microsoft 365 Copilot Chat in your browser, the Microsoft 365 Copilot app or Teams.</li><li>Download the two demo files below. You'll use them in Exercises 2 to 4.</li><li>Menu names in Copilot change from time to time. If a button is named a little differently, look for the closest match.</li></ol>
+<h3>Choose an exercise</h3>
+<div class="cards"><a class="card" href="#e1"><span class="n">Exercise 1</span><h3>Find the agents you already have</h3><p>⏱ 3 min · Anyone</p></a><a class="card" href="#e2"><span class="n">Exercise 2</span><h3>Create an agent from two Word files</h3><p>⏱ 7 min · Branch or contact centre team lead</p></a><a class="card" href="#e3"><span class="n">Exercise 3</span><h3>Prompt or agent? Ask the same question twice</h3><p>⏱ 5 min · Financial service representative</p></a><a class="card" href="#e4"><span class="n">Exercise 4</span><h3>Where does the agent get its answers?</h3><p>⏱ 3 min · Anyone</p></a><a class="card" href="#e5"><span class="n">Exercise 5</span><h3>Find an agent idea for your own work</h3><p>⏱ 4 min · Your role</p></a></div>
+</section>
+
+<section id="files"><h2>Demo files</h2>
+<p class="sub">Fictional Word documents with no macros or external links. Select a file to download it, then upload it to SharePoint or OneDrive, or open it in Word for the web.</p>
+<div class="files"><a class="file" href="files/Woodgrove-Client-Service-Standards-FAQ.docx" download><span class="fi">📄</span><span><b>Woodgrove-Client-Service-Standards-FAQ.docx</b><small>Exercises 2 to 4 · Service standards, fee reversals, complaints and escalation</small></span></a><a class="file" href="files/Woodgrove-Everyday-Products-Quick-Reference.docx" download><span class="fi">📄</span><span><b>Woodgrove-Everyday-Products-Quick-Reference.docx</b><small>Exercises 2 to 4 · Chequing, savings, GICs and credit cards</small></span></a></div>
+</section>
+
+<section id="e1"><h2>Exercise 1 · Find the agents you already have</h2>
+<div class="demo-meta"><span class="feat">⏱ About 3 minutes</span><span>👤 Anyone</span></div>
+<div class="scen"><b>Scenario:</b> You've heard colleagues talk about agents and want to see which ones are already available to you before you build anything.</div>
+<ol class="steps"><li>Open <b>Microsoft 365 Copilot Chat</b> (in the Microsoft 365 Copilot app, Teams or <b>m365.cloud.microsoft</b>).</li><li>In the left pane, look for <b>Agents</b>. Depending on your version it may be called <b>All agents</b> or <b>Plugins</b>.</li><li>Look at the agents listed. Some are built in, some may be added by your organization, and some you can add yourself.</li><li>Select one agent to open its details. Read what it does and what it can access.</li><li>Open the agent and send the prompt below.</li></ol><div class="copy"><div class="copy-h"><span class="lbl">Prompt (send it to any agent you open)</span><button type="button" class="cb">Copy</button></div><pre>What can you help me with? Give me 3 example questions I could ask you for my work.</pre></div><div class="note "><b>Tip:</b> In a Copilot Chat conversation, type <kbd>@</kbd> and the agent's name to bring that agent into the conversation.</div><div class="note "><b>Don't see many agents, or see <b>Request approval</b>?</b> That's normal. Your organization decides which agents are available, and some need approval first.</div></section>
+<section id="e2"><h2>Exercise 2 · Create an agent from two Word files</h2>
+<div class="demo-meta"><span class="feat">⏱ About 7 minutes</span><span>👤 Branch or contact centre team lead</span></div>
+<div class="scen"><b>Scenario:</b> Your team keeps asking the same questions about fee reversals, complaints and product fees. The answers are in two documents, but nobody has time to search them during a client conversation. You'll create an agent that answers from those two files.</div>
+<h3>Option A: Create it in SharePoint</h3><div class="note "><b>You need:</b> edit permissions on a SharePoint site (a team site or practice site you own works well).</div><ol class="steps"><li>Download both demo files from the <a href="#files">Demo files</a> section.</li><li>Open your SharePoint site, go to <b>Documents</b> (or another document library), create a folder called <b>Agent Practice</b> and upload both files to it.</li><li>Select both files. Right-click the selection (or select the <b>…</b> next to one of them) and choose <b>Create an agent</b>. You can also select <b>Copilot &gt; Create an agent</b> on the command bar.</li><li>The agent builder opens with your two files as its sources. Fill in the details using the copyable text below: name and purpose on the <b>Overview</b> tab, and the welcome message, starter prompts and instructions on the <b>Behavior</b> tab.</li><li>On the <b>Sources</b> tab, check that both files are listed. If you see a toggle to prioritize your selected sources, turn it on.</li><li>Test the agent in the preview with the prompts in Exercise 3, then select <b>Save and close</b>.</li></ol><h3>Option B: Create it in Copilot Chat</h3><ol class="steps"><li>Save both demo files to a folder in your OneDrive.</li><li>In Copilot Chat, select <b>Create agent</b> (it may be called <b>New agent</b>).</li><li>Switch to the <b>Configure</b> tab, paste the name, description and instructions below, and add both files as <b>Knowledge</b>.</li><li>Add the starter prompts, test the agent in the preview pane, then select <b>Create</b>.</li></ol><div class="copy"><div class="copy-h"><span class="lbl">Name</span><button type="button" class="cb">Copy</button></div><pre>Woodgrove Service Desk Helper</pre></div><div class="copy"><div class="copy-h"><span class="lbl">Purpose / description</span><button type="button" class="cb">Copy</button></div><pre>Answers frontline questions about Woodgrove Bank&#x27;s service standards and everyday banking products, using the team&#x27;s FAQ and product quick reference.</pre></div><div class="copy"><div class="copy-h"><span class="lbl">Welcome message</span><button type="button" class="cb">Copy</button></div><pre>Hi! Ask me about service standards, fee reversals, complaints, escalation or everyday banking products. I answer from the team&#x27;s FAQ and product quick reference.</pre></div><div class="copy"><div class="copy-h"><span class="lbl">Instructions</span><button type="button" class="cb">Copy</button></div><pre>You help frontline bank employees answer questions about service standards and everyday banking products.
+- Answer only from the knowledge sources. Name the document and section you used.
+- If the answer isn&#x27;t in the sources, say &quot;I can&#x27;t find that in my sources&quot; and suggest who to ask.
+- Keep answers short: a one-line answer first, then up to 3 steps.
+- If a situation needs approval or escalation, say who to contact and how soon.
+- Never ask for or repeat client personal information, account numbers, PINs or passwords.
+- Never promise a client that a credit product will be approved.</pre></div><div class="copy"><div class="copy-h"><span class="lbl">Starter prompts</span><button type="button" class="cb">Copy</button></div><pre>What can I do if a client asks me to reverse a fee?
+How do I handle a complaint that isn&#x27;t resolved yet?
+Which chequing account fits a full-time student?</pre></div><div class="note "><b>Can't create an agent?</b> Creating an agent needs a Copilot license (or pay-as-you-go billing turned on by your organization) and, for SharePoint, edit permissions on the site. If you can't create one, watch the trainer's demo and do Exercise 3 with the <b>prompt only</b> steps.</div><div class="note "><b>Screens look a little different?</b> Agents in SharePoint are being upgraded, and menu names change from time to time. Look for the closest match.</div></section>
+<section id="e3"><h2>Exercise 3 · Prompt or agent? Ask the same question twice</h2>
+<div class="demo-meta"><span class="feat">⏱ About 5 minutes</span><span>👤 Financial service representative</span></div>
+<div class="scen"><b>Scenario:</b> A client is at your desk asking about a fee. You want to see the difference between asking Copilot Chat with a file attached and asking the agent you just created.</div>
+<h3>Round 1: A prompt with a file attached</h3><ol class="steps"><li>Start a <b>new chat</b> in Copilot Chat, with no agent selected.</li><li>Attach <b>Woodgrove-Client-Service-Standards-FAQ.docx</b>: type <kbd>/</kbd> and start typing the file name, then select it (or use <b>+</b> to attach it from OneDrive).</li><li>Paste the first question below and send it.</li></ol><h3>Round 2: Ask the agent</h3><ol class="steps"><li>Open your <b>Woodgrove Service Desk Helper</b> agent (in SharePoint, open the agent from the Copilot pane; in Copilot Chat, select it in the left pane or type <kbd>@</kbd> and its name).</li><li>Send the same first question. You don't need to attach anything.</li><li>Send the other three questions too.</li></ol><div class="copy"><div class="copy-h"><span class="lbl">Question 1 (use in both rounds)</span><button type="button" class="cb">Copy</button></div><pre>A client is asking us to reverse a $15 overdraft fee. We reversed a fee for them 5 months ago. What can I do?</pre></div><div class="copy"><div class="copy-h"><span class="lbl">Question 2</span><button type="button" class="cb">Copy</button></div><pre>What&#x27;s the monthly fee for Everyday Chequing, and how can the client avoid it?</pre></div><div class="copy"><div class="copy-h"><span class="lbl">Question 3</span><button type="button" class="cb">Copy</button></div><pre>A client says their complaint still isn&#x27;t resolved after 12 business days. What should I do?</pre></div><div class="copy"><div class="copy-h"><span class="lbl">Question 4 (not in the sources)</span><button type="button" class="cb">Copy</button></div><pre>What is the prepayment privilege on a Woodgrove mortgage?</pre></div><details><summary>Check the answers</summary><div class="tw"><table><thead><tr><th>Question</th><th>What a good answer says</th></tr></thead><tbody><tr><td>1. Fee reversal</td><td>It's a second reversal within 12 months, so the branch manager or team lead must approve it before you reverse it.</td></tr><tr><td>2. Everyday Chequing</td><td>$10.95 a month. The fee is waived with a minimum daily balance of $3,000.</td></tr><tr><td>3. Complaint</td><td>Escalate it to the Client Care Office (the 10-business-day limit has passed) and tell the client who will contact them.</td></tr><tr><td>4. Mortgage</td><td>The agent should say it can't find this in its sources and suggest who to ask. If it guesses, that's a sign to tighten the instructions.</td></tr></tbody></table></div></details><h3>What&rsquo;s the difference?</h3><div class="tw"><table><thead><tr><th></th><th>Prompt with a file</th><th>Agent</th></tr></thead><tbody><tr><td>Context</td><td>You attach the file and explain what you want every time.</td><td>The sources and instructions are saved once.</td></tr><tr><td>Consistency</td><td>Answers depend on how each person words the prompt.</td><td>Everyone gets the same rules, tone and format.</td></tr><tr><td>Sharing</td><td>Hard to repeat for a whole team.</td><td>You can share it so the whole team uses the same helper.</td></tr><tr><td>Best for</td><td>One-off questions.</td><td>Questions your team asks again and again.</td></tr></tbody></table></div></section>
+<section id="e4"><h2>Exercise 4 · Where does the agent get its answers?</h2>
+<div class="demo-meta"><span class="feat">⏱ About 3 minutes</span><span>👤 Anyone</span></div>
+<div class="scen"><b>Scenario:</b> Your manager asks: "If I share this agent, can people see documents they shouldn't?" Here's how to answer.</div>
+<ul><li>The agent answers from the sources you give it (sites, pages, libraries and files).</li><li>Each person only gets answers from sources <b>they already have permission to open</b>. Sharing the agent doesn't share access to the files.</li><li>If someone you share with can't open a source file, the agent can't use that file for them. Check access to the sources when you share.</li><li>Turning on the option to prioritize your selected sources helps the agent stick to them, but it doesn't completely block general knowledge. Always check the answer.</li></ul><h3>Try it</h3><ol class="steps"><li>In your agent, ask any question from Exercise 3.</li><li>Then send the prompt below and check that the agent names the right document and section.</li></ol><div class="copy"><div class="copy-h"><span class="lbl">Prompt</span><button type="button" class="cb">Copy</button></div><pre>Which documents did you use to answer my last question? List each one with the section you used.</pre></div><div class="note warn"><b>Keep it safe:</b> Only add content to an agent that the people you share it with should be able to see. Never put client personal information into an agent's instructions.</div></section>
+<section id="e5"><h2>Exercise 5 · Find an agent idea for your own work</h2>
+<div class="demo-meta"><span class="feat">⏱ About 4 minutes</span><span>👤 Your role</span></div>
+<div class="scen"><b>Scenario:</b> Now that you've seen one agent, think about a question your own team answers again and again.</div>
+<p>Pick the card closest to your role, or use it as inspiration.</p><div class="roles"><div class="role"><span class="ic">🏦</span><h3>Fee and policy helper</h3><p><b>Role:</b> Teller or service representative</p><p><b>Knowledge:</b> Service standards and fee guides</p><p><b>Ask it:</b> "What can I do if a client asks me to reverse a second fee this year?"</p></div><div class="role"><span class="ic">💼</span><h3>Product match helper</h3><p><b>Role:</b> Financial advisor</p><p><b>Knowledge:</b> Product sheets and FAQs</p><p><b>Ask it:</b> "Which accounts suit a client who wants low fees and keeps about $2,000 in chequing?"</p></div><div class="role"><span class="ic">📊</span><h3>Credit policy navigator</h3><p><b>Role:</b> Credit analyst</p><p><b>Knowledge:</b> Lending policy and procedures</p><p><b>Ask it:</b> "What documents do I need before I submit a small business loan for review?"</p></div><div class="role"><span class="ic">🛡️</span><h3>Scam pattern explainer</h3><p><b>Role:</b> Fraud and security</p><p><b>Knowledge:</b> Fraud bulletins and scam alerts</p><p><b>Ask it:</b> "What are the warning signs of a gift card scam, and what do I tell the client?"</p></div><div class="role"><span class="ic">🤝</span><h3>New hire onboarding buddy</h3><p><b>Role:</b> Human resources</p><p><b>Knowledge:</b> Onboarding guide and HR FAQs</p><p><b>Ask it:</b> "What do I need to finish in my first week?"</p></div><div class="role"><span class="ic">⚙️</span><h3>Procedure finder</h3><p><b>Role:</b> Operations</p><p><b>Knowledge:</b> Operations manuals and checklists</p><p><b>Ask it:</b> "What are the steps to process a returned cheque?"</p></div></div><ol class="steps"><li>Open a new chat in Copilot Chat.</li><li>Copy the prompt below, replace the text in [brackets] with your own details (no client or confidential information) and send it.</li><li>Keep the plan Copilot gives you. It's a good starting point when you're ready to create your own agent.</li></ol><div class="copy"><div class="copy-h"><span class="lbl">Plan my agent</span><button type="button" class="cb">Copy</button></div><pre>Help me plan a Copilot agent for my team.
+I work as a [your role] in [your team].
+The task or question we repeat most is: [describe it].
+The documents we rely on are: [list them].
+
+Suggest:
+1. A name for the agent
+2. A one-sentence purpose
+3. The knowledge sources to add
+4. 5 short instructions for how it should answer
+5. 3 starter prompts
+6. One thing it should never do
+
+Keep it simple and practical.</pre></div></section>
+
+<section id="check"><h2>Self-check</h2>
+<p>Select a question to see the answer.</p>
+<details><summary>1. What makes an agent different from a regular prompt in Copilot Chat?</summary><p>An agent has saved instructions and knowledge for a specific task, so you don&#x27;t have to explain the context every time, and you can share it with your team.</p></details><details><summary>2. You share your agent with a colleague who can&#x27;t open one of its source files. What happens?</summary><p>The agent only uses sources your colleague already has permission to open, so it won&#x27;t use that file for them.</p></details><details><summary>3. You turn on the option to prioritize your selected sources. Does that guarantee the agent never uses general knowledge?</summary><p>No. It helps the agent stick to your sources, but it doesn&#x27;t completely block general knowledge. Always check the answer.</p></details><details><summary>4. Your agent gives an answer that isn&#x27;t in its sources. What should you do?</summary><p>Tighten the instructions (for example, &quot;If the answer isn&#x27;t in the sources, say so&quot;) and test it again.</p></details>
+<h3>✅ Three habits to start with</h3>
+<ul><li>Start with one repeated question your team asks, not a big project.</li><li>Give the agent clear instructions, including what to do when the answer isn't in its sources.</li><li>Test with real questions (including one it shouldn't answer) before you share it.</li></ul>
+<h3>💬 Share in chat</h3>
+<ul><li>Which agent idea from Exercise 5 fits your work best?</li><li>What surprised you when you compared the prompt and the agent?</li><li>What's one question your team answers every week that an agent could help with?</li></ul>
+<h3>Learn more</h3>
+<ul>
+<li><a href="https://support.microsoft.com/en-us/sharepoint/copilot-in-sharepoint/create-an-agent-in-sharepoint">Create an agent in SharePoint</a> (Microsoft Support)</li>
+<li><a href="https://support.microsoft.com/en-us/sharepoint/copilot-in-sharepoint/edit-an-agent-in-sharepoint">Edit an agent in SharePoint</a> (Microsoft Support)</li>
+<li><a href="https://support.microsoft.com/en-us/microsoft-365-copilot/get-more-agents-in-the-microsoft-365-copilot-app">Get more agents in the Microsoft Copilot app</a> (Microsoft Support)</li>
+</ul>
+</section>
+</main>
+<footer>Built for GitHub Pages. Fictional sample data only. Copilot features and menu names can change, so check Microsoft Support for the latest guidance.</footer>
+<script>
+document.querySelectorAll('.cb').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.closest('.copy').querySelector('pre').innerText;
+    var done=function(){b.textContent='Copied ✓';b.classList.add('done');setTimeout(function(){b.textContent='Copy';b.classList.remove('done');},1600);};
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){fb(t);done();});}else{fb(t);done();}
+  });
+});
+function fb(t){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(a);}
+</script>
+</body>
+</html>
